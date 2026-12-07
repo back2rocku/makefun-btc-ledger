@@ -30,7 +30,8 @@ entries after step 264, and no adds while the equity drawdown from its peak exce
 A position is closed in full when either:
 
 - its 16-step (4-hour) return falls below −1.5% (momentum decay), or
-- its close falls 3.5% below the highest close since entry (trailing stop).
+- its close falls 3.5% below the highest close since entry (trailing stop), or
+- its close falls more than 1% below its 48-step EMA (trend alignment lost).
 
 It is also closed when its target weight drops to zero at a rebalance (its momentum no
 longer confirms). Positions still open at the end are sold by the replay's closing

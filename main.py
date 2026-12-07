@@ -169,7 +169,8 @@ class Bot:
             if self.peak_close[asset] is None or close > self.peak_close[asset]:
                 self.peak_close[asset] = close
             dec = self._ret(asset, DECAY_SPAN)
-            if close < self.peak_close[asset] * (1 - TRAIL) or (dec is not None and dec < DECAY_THR):
+            lost_trend = self.ema[asset] is not None and close / PBTC < self.ema[asset] * 0.99
+            if close < self.peak_close[asset] * (1 - TRAIL) or (dec is not None and dec < DECAY_THR) or lost_trend:
                 self.peak_close[asset] = None
                 self.targets[asset] = 0.0
                 return self.queue(asset, "sell", 100)
